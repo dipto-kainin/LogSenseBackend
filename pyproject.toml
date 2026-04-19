@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "logsense-ai"
+version = "0.1.0"
+description = "Groq-powered intelligent log review, summarization, and trigger suggestion system."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "alembic>=1.14.0",
+  "asyncpg>=0.30.0",
+  "fastapi>=0.115.0",
+  "httpx>=0.28.0",
+  "langchain>=0.3.0",
+  "langchain-core>=0.3.0",
+  "langchain-groq>=0.2.0",
+  "langgraph>=0.2.0",
+  "motor>=3.6.0",
+  "mcp>=1.9.0",
+  "prometheus-client>=0.21.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.7.0",
+  "python-dotenv>=1.0.1",
+  "sqlalchemy>=2.0.37",
+  "uvicorn[standard]>=0.34.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.25.0",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["db", "services", "shared"]
+
